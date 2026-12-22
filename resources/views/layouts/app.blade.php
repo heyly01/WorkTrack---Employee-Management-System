@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>@yield('title', 'WorkTrack')</title>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="{{ asset('css/custom.css') }}">
+</head>
+
+<body>
+    <div class="dashboard">
+        <aside class="sidebar">
+            <div class="brand">
+                <h3>WorkTrack</h3>
+                <small>Employee Management</small>
+            </div>
+
+            <div class="sidebar-menu">
+                <p class="menu-heading">MAIN MENU</p>
+
+                <a href="{{ route('dashboard') }}"
+                    class="menu-link {{ request()->routeIs('dashboard') ? 'active' : '' }}">
+                    <span>⊞</span> Dashboard
+                </a>
+
+                <a href="{{ route('departments.index') }}"
+                    class="menu-link {{ request()->routeIs('departments.*') ? 'active' : '' }}">
+                    <span>❖</span> Departments
+                </a>
+
+                <a href="{{ route('employees.index')}}"
+                    class="menu-link {{ request()->routeIs('employees.*') ? 'active' : '' }}">
+                    <span>✪</span> Employees
+                </a>
+
+                <p class="menu-heading account-heading">ACCOUNT</p>
+                <form action="{{ route('logout') }}" method="POST">
+                    @csrf
+
+                    <button type="submit" class="menu-link logout-link">
+                        <span>↪</span> Logout
+                    </button>
+                </form>
+            </div>
+
+            <div class="sidebar-footer">
+                <small>WorkTrack v1.0</small>
+            </div>
+        </aside>
+        <main class="main-content">
+            <header class="top-header">
+                <div>
+                    <small>WORKSPACE / MANAGEMENT</small>
+                    <h4>@yield('header-title', 'WorkTrack')</h4>
+                </div>
+
+                @yield('header-action')
+            </header>
+
+            <section class="content-area">
+                @yield('content')
+            </section>
+
+        </main>
+
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+    </script>
+</body>
+
+</html>
