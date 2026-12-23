@@ -183,9 +183,9 @@
 
                         <div class="employee-chart">
                             <div class="employee-donut" style="background: conic-gradient(
-                                                                            #A47750 {{ $activePercentage }}%,
-                                                                            #DED8D0 {{ $activePercentage }}% 100%
-                                                                        );">
+                                                                                #A47750 {{ $activePercentage }}%,
+                                                                                #DED8D0 {{ $activePercentage }}% 100%
+                                                                            );">
 
                                 <div class="donut-center">
                                     <h2>{{ $totalEmp}}</h2>
