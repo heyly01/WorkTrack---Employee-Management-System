@@ -23,7 +23,7 @@ class DepartmentController extends Controller
             $query->where('status', $request->status);
         }
 
-        $departments = $query->paginate(3);
+        $departments = $query->paginate(5);
         return view('departments.index', compact('departments'));
 
     }

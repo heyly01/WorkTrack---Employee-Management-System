@@ -22,10 +22,7 @@ class DepartmentFactory extends Factory
 
             'description' => fake()->sentence(),
 
-            'status' => fake()->randomElement([
-                'Active',
-                'Inactive',
-            ]),
+            'status' => fake()->randomElement([1, 0]),
         ];
     }
 }

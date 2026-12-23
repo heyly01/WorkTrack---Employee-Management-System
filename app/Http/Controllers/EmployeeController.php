@@ -9,9 +9,7 @@ use Illuminate\Validation\Rule;
 
 class EmployeeController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
+    
     public function index(Request $request)
     {
         $employees = Employee::with('department')
@@ -31,7 +29,7 @@ class EmployeeController extends Controller
 
             ->orderBy('id','asc')
             // ->latest()
-            ->paginate(4)
+            ->paginate(5)
             ->withQueryString();
 
         $departments = Department::orderBy('name')->get();
