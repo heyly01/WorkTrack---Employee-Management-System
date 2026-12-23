@@ -168,6 +168,11 @@
             </div>
 
             <div class="col-lg-4">
+                @php
+                    $activePercentage = $totalEmp > 0 ? round(($activeEmp / $totalEmp) * 100, 1) : 0;
+                    $inactivePercentage = 100 - $activePercentage;
+                @endphp
+
                 <div class="card department-card h-100">
                     <div class="card-body">
                         <h5 class="fw-bold mb-1">Employee Status Summary</h5>
@@ -176,43 +181,74 @@
                             Overview of active and inactive employees
                         </small>
 
-                        <div class="mt-4 mb-3">
-                            <div class="d-flex justify-content-between mb-2">
-                                <span class="fw-semibold">Active Employees</span>
-                                <span>{{ $activeEmp}}</span>
+                        <div class="employee-chart">
+                            <div class="employee-donut" style="background: conic-gradient(
+                                                                            #A47750 {{ $activePercentage }}%,
+                                                                            #DED8D0 {{ $activePercentage }}% 100%
+                                                                        );">
+
+                                <div class="donut-center">
+                                    <h2>{{ $totalEmp}}</h2>
+                                    <small>Total Employees</small>
+                                </div>
                             </div>
 
-                            <div class="progress" style="height: 9px;">
-                                <div class="progress-bar"
-                                    style="width: {{ $totalEmp > 0 ? ($activeEmp / $totalEmp) * 100 : 0 }}%; background-color: #A47750;">
+                            <span class="employee-active-badge">
+                                {{ $activePercentage }}% Active
+                            </span>
 
+                        </div>
+
+                        <div class="row g-3 mt-2">
+
+                            <div class="col-6">
+                                <div class="employee-box">
+                                    <p>Active Employees</p>
+                                    <h3>{{ $activeEmp }}</h3>
+                                    <small>{{ $activePercentage }}%</small>
                                 </div>
+                            </div>
+
+                            <div class="col-6">
+                                <div class="employee-box">
+                                    <p>Inactive Employees</p>
+                                    <h3>{{ $inactiveEmp }}</h3>
+                                    <small>{{ $inactivePercentage }}%</small>
+                                </div>
+                            </div>
+
+
+                        </div>
+
+                        <div class="mt-4">
+                            <div class="d-flex justify-content-between mb-2">
+                                <strong>Status Distribution</strong>
+                                <small class="text-muted">100%</small>
+                            </div>
+
+                            <div class="employee-bar">
+                                <div style="width: {{ $activePercentage }}%; background: #A47750;"></div>
+                                <div style="width: {{ $inactivePercentage }}%; background: #DED8D0;"></div>
                             </div>
                         </div>
 
-                        <div class="mb-3">
-                            <div class="d-flex justify-content-between mb-2">
-                                <span class="fw-semibold">Inactive Employees</span>
-                                <span>{{ $inactiveEmp}}</span>
-                            </div>
+                        <div class="employee-insight mt-4">
+                            <strong>
+                                <i class="bi bi-lightbulb"></i>
+                                Workforce Insight
+                            </strong>
 
-                            <div class="progress" style="height: 9px;">
-                                <div class="progress-bar"
-                                    style="width: {{ $totalEmp > 0 ? ($inactiveEmp / $totalEmp) * 100 : 0 }}%; background-color: #A47750;">
-
-                                </div>
-                            </div>
-                        </div>
-
-                        <hr>
-
-                        <div class="d-flex justify-content-between">
-                            <span class="text-muted">Total Employees</span>
-                            <strong>{{ $totalEmp }}</strong>
+                            <p class="mb-0 mt-2">
+                                @if($totalEmp > 0)
+                                    {{ $activeEmp}} out of {{ $totalEmp}}
+                                    employees are currently active.
+                                @else
+                                    No employees are registered in the system.
+                                @endif
+                            </p>
                         </div>
                     </div>
                 </div>
-
             </div>
 
             <div class="row mt-4">
@@ -238,8 +274,8 @@
                             </div>
                         </div>
                     </div>
+                </div>
+
+
             </div>
-
-
-        </div>
 @endsection
