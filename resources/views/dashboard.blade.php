@@ -167,8 +167,79 @@
                 </div>
             </div>
 
+            <div class="col-lg-4">
+                <div class="card department-card h-100">
+                    <div class="card-body">
+                        <h5 class="fw-bold mb-1">Employee Status Summary</h5>
+
+                        <small class="text-muted">
+                            Overview of active and inactive employees
+                        </small>
+
+                        <div class="mt-4 mb-3">
+                            <div class="d-flex justify-content-between mb-2">
+                                <span class="fw-semibold">Active Employees</span>
+                                <span>{{ $activeEmp}}</span>
+                            </div>
+
+                            <div class="progress" style="height: 9px;">
+                                <div class="progress-bar"
+                                    style="width: {{ $totalEmp > 0 ? ($activeEmp / $totalEmp) * 100 : 0 }}%; background-color: #A47750;">
+
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <div class="d-flex justify-content-between mb-2">
+                                <span class="fw-semibold">Inactive Employees</span>
+                                <span>{{ $inactiveEmp}}</span>
+                            </div>
+
+                            <div class="progress" style="height: 9px;">
+                                <div class="progress-bar"
+                                    style="width: {{ $totalEmp > 0 ? ($inactiveEmp / $totalEmp) * 100 : 0 }}%; background-color: #A47750;">
+
+                                </div>
+                            </div>
+                        </div>
+
+                        <hr>
+
+                        <div class="d-flex justify-content-between">
+                            <span class="text-muted">Total Employees</span>
+                            <strong>{{ $totalEmp }}</strong>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="row mt-4">
+                <div class="col-12">
+                    <div class="card department-card">
+                        <div class="card-body">
+                            <h5 class="fw-bold mb-1">Quick Actions</h5>
+
+                            <small class="text-muted">
+                                Quickly access department and employee management features.
+                            </small>
+
+                            <div class="d-flex flex-wrap gap-3 mt-4">
+                                <a href="{{ route('employees.index') }}" class="btn btn-main">
+                                    <i class="bi bi-people me-2"></i>
+                                    View Employees
+                                </a>
+
+                                <a href="{{ route('departments.index') }}" class="btn btn-outline-secondary">
+                                    <i class="bi bi-building me-2"></i>
+                                    Manage Departments
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+            </div>
+
+
         </div>
-
-
-    </div>
 @endsection
