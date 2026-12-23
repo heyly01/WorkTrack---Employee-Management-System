@@ -875,6 +875,101 @@ body {
     font-weight: 600;
 }
 
+
+.employee-chart {
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    margin:30px 0;
+    gap:15px;
+}
+
+.employee-donut {
+    width:165px;
+    height: 165px;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+.donut-center {
+    width:125px;
+    height:125px;
+    background-color: white;
+    border-radius:50%;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+
+}
+
+.donut-center h2 {
+    margin: 0;
+    font-size: 32px;
+    color:#30231F;
+}
+
+.donut-center small {
+    color: #81756c;
+    font-size: 11px;
+}
+.employee-active-badge {
+    background-color:#f3ece4;
+    color:#805b3e;
+    padding:6px 14px;
+    border-radius:20px;
+    font-size:12px;
+    font-weight:600;
+}
+
+.employee-box ,
+.employee-insight{
+    background-color: #FAF7F2;
+    border: 1px solid #e9e0d6;
+    border-radius: 12px;
+    padding: 15px;
+}
+
+.employee-box p {
+    font-size: 12px;
+    margin-bottom: 8px;
+    color: #49362E;
+}
+
+.employee-box h3 {
+    font-size: 27px;
+    margin-bottom: 3px;
+    color: #30231F;
+}
+
+.employee-box small,
+.employee-insight p {
+    color: #81756c;
+    font-size: 12px;
+}
+
+.employee-bar {
+    display: flex;
+    height: 12px;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.employee-insight strong {
+    font-size: 13px;
+    color: #49362E;
+}
+
+.employee-insight i {
+    color: #A47750;
+}
+
+
+
+
+
 /* Statistics cards */
 
 .stats-card {
@@ -979,3 +1074,4 @@ body {
         padding: 18px;
     }
 }
+
