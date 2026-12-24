@@ -62,17 +62,21 @@
                 </select>
             </div>
 
-            <div class="col-md-3 d-flex gap-2">
-                <button type="submit" class="btn btn-search">
-                    Search
+            <div class="col-md-auto d-flex gap-2 filter-actions">
+                <button type="submit" class="btn btn-search filter-btn">
+                    Apply Filters
                 </button>
 
-                <a href="{{ route('employees.index') }}" class="btn btn-reset">
-                    Reset
-                </a>
+                @if(request()->filled('search') || request()->query('department_id') !== null || request()->query('status') !== null)
+                    <a href="{{ route('employees.index') }}" class="btn btn-reset filter-btn">
+                        Clear
+                    </a>
+                @endif
             </div>
         </form>
     </div>
+
+
 
     <div class="table-card">
         <div class="table-heading">

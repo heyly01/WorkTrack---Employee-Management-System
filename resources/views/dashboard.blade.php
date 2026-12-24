@@ -220,7 +220,7 @@
 
                         </div>
 
-                        <div class="mt-4">
+                        <div class="mt-3">
                             <div class="d-flex justify-content-between mb-2">
                                 <strong>Status Distribution</strong>
                                 <small class="text-muted">100%</small>
@@ -238,7 +238,7 @@
                                 Workforce Insight
                             </strong>
 
-                            <p class="mb-0 mt-2">
+                            <p class="mb-0 mt-1">
                                 @if($totalEmp > 0)
                                     {{ $activeEmp}} out of {{ $totalEmp}}
                                     employees are currently active.

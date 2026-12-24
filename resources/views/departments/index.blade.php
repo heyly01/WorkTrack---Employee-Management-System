@@ -50,14 +50,18 @@
                 </select>
             </div>
 
-            <div class="col-md-4 d-flex gap-2">
-                <button type="submit" class="btn btn-search">
-                    Search
+            <div class="col-md-4 d-flex gap-2 filter-actions">
+                <button type="submit" class="btn btn-search filter-btn">
+                    Apply Filters
                 </button>
 
-                <a href="{{ route('departments.index') }}" class="btn btn-reset">
-                    Reset
-                </a>
+                @if(request()->filled('search') || request()->query('status') !== null)
+
+                    <a href="{{ route('departments.index') }}" class="btn btn-reset filter-btn">
+                        Clear
+                    </a>
+
+                @endif
             </div>
 
         </form>
