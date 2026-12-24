@@ -10,7 +10,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
     <link
-        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=Manrope:wght@400;500;600;700;800&display=swap"
         rel="stylesheet">
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
@@ -20,10 +20,18 @@
 
     <style>
         body {
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            background-color: #FAF7F2;
+            font-family: 'Manrope', sans-serif;
+            /* background-color: #FAF7F2;
             color: #30231F;
-            font-size: 15px;
+            font-size: 15px; */
+        }
+
+        h1,
+        h2,
+        h3,
+        .brand-heading,
+        .hero h1 {
+            font-family: 'Bricolage Grotesque', sans-serif;
         }
 
         .navbar {
@@ -141,13 +149,12 @@
             font-size: 20px;
             font-weight: 600;
             margin-top: 15px;
-            margin-bottom: 10px
-            color: #49362E;
+            margin-bottom: 10px color: #49362E;
         }
 
         .about-card p {
             font-size: 14px;
-            color:#81756c;
+            color: #81756c;
             line-height: 1.8;
             margin-bottom: 0;
         }
@@ -234,7 +241,8 @@
                 <div class="about-card">
                     <i class="bi bi-building"></i>
                     <h5>Department Management</h5>
-                    <p>Organize departments and maintain workforce structure by assigning employees to their respective departments.</p>
+                    <p>Organize departments and maintain workforce structure by assigning employees to their respective
+                        departments.</p>
                 </div>
             </div>
 
@@ -242,7 +250,8 @@
                 <div class="about-card">
                     <i class="bi bi-grid"></i>
                     <h5>Centralized Dashboard</h5>
-                    <p>View important workforce information in one place and gain insights into employee and department data through a centralized dashboard. </p>
+                    <p>View important workforce information in one place and gain insights into employee and department
+                        data through a centralized dashboard. </p>
                 </div>
             </div>
         </div>

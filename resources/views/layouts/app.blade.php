@@ -8,9 +8,11 @@
     <title>@yield('title', 'WorkTrack')</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
     <link
-        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=Manrope:wght@400;500;600;700;800&display=swap"
         rel="stylesheet">
+        
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 
@@ -19,46 +21,59 @@
 
 <body>
     <div class="dashboard">
-        <aside class="sidebar">
+        <aside class="sidebar" id="sidebar">
             <div class="brand">
-                <h3>WorkTrack</h3>
-                <small>Employee Management</small>
+                <div class="brand-top">
+                    <h3>WorkTrack</h3>
+
+                    <button type="button" class="sidebar-toggle" id="sidebarToggle" aria-label="Toggle sidebar"
+                        aria-expanded="true">
+                        <i class="bi bi-layout-sidebar-inset"></i>
+                    </button>
+                </div>
+
+                <small class="brand-subtitle">Employee Management</small>
             </div>
 
             <div class="sidebar-menu">
                 <p class="menu-heading">MAIN MENU</p>
 
                 <a href="{{ route('dashboard') }}"
-                    class="menu-link {{ request()->routeIs('dashboard') ? 'active' : '' }}">
-                    <span>⊞</span> Dashboard
+                    class="menu-link {{ request()->routeIs('dashboard') ? 'active' : '' }}" title="Dashboard">
+                    <i class="bi bi-grid"></i>
+                    <span class="menu-text">Dashboard</span>
                 </a>
 
                 <a href="{{ route('departments.index') }}"
-                    class="menu-link {{ request()->routeIs('departments.*') ? 'active' : '' }}">
-                    <span>❖</span> Departments
+                    class="menu-link {{ request()->routeIs('departments.*') ? 'active' : '' }}" title="Departments">
+                    <i class="bi bi-diagram-3"></i>
+                    <span class="menu-text">Departments</span>
                 </a>
 
-                <a href="{{ route('employees.index')}}"
-                    class="menu-link {{ request()->routeIs('employees.*') ? 'active' : '' }}">
-                    <span>✪</span> Employees
+                <a href="{{ route('employees.index') }}"
+                    class="menu-link {{ request()->routeIs('employees.*') ? 'active' : '' }}" title="Employees">
+                    <i class="bi bi-people"></i>
+                    <span class="menu-text">Employees</span>
                 </a>
 
                 <p class="menu-heading account-heading">ACCOUNT</p>
 
-                <button type="button" class="menu-link logout-link" data-bs-toggle="modal"
-                    data-bs-target="#logoutModal">
-
-                    <span>↪</span> Logout
+                <button type="button" class="menu-link logout-link" data-bs-toggle="modal" data-bs-target="#logoutModal"
+                    title="Logout">
+                    <i class="bi bi-box-arrow-right"></i>
+                    <span class="menu-text">Logout</span>
                 </button>
-                
             </div>
 
             <div class="sidebar-footer">
-                <small>Helly's WorkTrack</small>
+                <small class="menu-text">Helly's WorkTrack</small>
             </div>
         </aside>
+
         <main class="main-content">
             <header class="top-header">
+                <button type="button" class="mobile-sidebar-toggle" id="mobileSidebarToggle"><i
+                        class="bi bi-list"></i></button>
                 <div>
                     <small>WORKSPACE / MANAGEMENT</small>
                     <h4>@yield('header-title', 'WorkTrack')</h4>
@@ -113,6 +128,20 @@
             </div>
         </div>
     </div>
+
+    <script>
+        const dashboard = document.querySelector('.dashboard');
+        const sidebar = document.querySelector('.sidebar');
+
+        document.getElementById('sidebarToggle').onclick = () => {
+            dashboard.classList.toggle('sidebar-collapsed');
+        }
+
+        document.getElementById('mobileSidebarToggle').onclick = () => {
+            sidebar.classList.toggle('mobile-show');
+        }
+    </script>
+
 </body>
 
 </html>

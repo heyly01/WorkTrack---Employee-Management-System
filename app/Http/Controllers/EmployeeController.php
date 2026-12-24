@@ -29,7 +29,7 @@ class EmployeeController extends Controller
 
             ->orderBy('id', 'asc')
             // ->latest()
-            ->paginate(5)
+            ->paginate(10)
             ->withQueryString();
 
         $departments = Department::orderBy('name')->get();
