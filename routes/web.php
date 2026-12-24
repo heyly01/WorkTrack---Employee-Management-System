@@ -30,6 +30,8 @@ Route::middleware('auth')->group(function () {
         [DepartmentController::class, 'toggleStatus']
     )->name('departments.toggleStatus');
 
+    Route::get('/employees/trash', [EmployeeController::class, 'trash'])->name('employee.trash');
+
     Route::patch(
         '/employees/{id}/toggle-status',
         [EmployeeController::class, 'toggleStatus']

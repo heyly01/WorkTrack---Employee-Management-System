@@ -140,4 +140,12 @@ class EmployeeController extends Controller
             ->route('employees.index')
             ->with('success', 'Employee status updated successfully!');
     }
+
+    public function trash()
+    {
+        $employees = Employee::onlyTrashed()
+            ->with('department')->latest('deleted_at')->paginate(10);
+
+        return view('employee.trash', compact('employees'));
+    }
 }
