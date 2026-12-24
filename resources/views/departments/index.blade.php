@@ -5,7 +5,7 @@
 
 @section('header-action')
     <a href="{{ route('departments.create') }}" class="btn btn-add">
-        + Add Department
+        ✚ Add Department
     </a>
 @endsection
 
