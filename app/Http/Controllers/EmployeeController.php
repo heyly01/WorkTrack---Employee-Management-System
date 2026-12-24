@@ -144,8 +144,26 @@ class EmployeeController extends Controller
     public function trash()
     {
         $employees = Employee::onlyTrashed()
-            ->with('department')->latest('deleted_at')->paginate(10);
+            ->with('department')->latest('deleted_at')->paginate(5)->withQueryString();
 
-        return view('employee.trash', compact('employees'));
+        return view('employees.trash', compact('employees'));
+    }
+
+    public function restore($id) {
+        $employee = Employee::withTrashed()->findOrFail($id);
+
+        $employee->restore();
+
+        return redirect()->route('employees.trash')->with('success','Employee restored successfully!');
+
+    }
+
+    public function forceDelete($id)
+    {
+        $employee = Employee::withTrashed()->findOrFail($id);
+
+        $employee->forceDelete();
+
+        return redirect()->route('employees.trash')->with('success','Employee permanently deleted!');
     }
 }
