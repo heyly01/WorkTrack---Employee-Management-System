@@ -9,7 +9,7 @@ use Illuminate\Validation\Rule;
 
 class EmployeeController extends Controller
 {
-    
+
     public function index(Request $request)
     {
         $employees = Employee::with('department')
@@ -27,7 +27,7 @@ class EmployeeController extends Controller
                 $query->where('status', $request->status);
             })
 
-            ->orderBy('id','asc')
+            ->orderBy('id', 'asc')
             // ->latest()
             ->paginate(5)
             ->withQueryString();
@@ -74,15 +74,20 @@ class EmployeeController extends Controller
     public function show(Employee $employee)
     {
         $employee->load('department');
-        return view('employees.show',compact('employee'));
+        return view('employees.show', compact('employee'));
     }
 
     /**
      * Show the form for editing the specified resource.
      */
+
     public function edit(Employee $employee)
     {
-        $departments = Department::orderBy('name')->get();
+        $departments = Department::where('status', 1)
+            ->orWhere('id', $employee->department_id)
+            ->orderBy('name')
+            ->get();
+
         return view('employees.edit', compact('employee', 'departments'));
     }
 
@@ -121,10 +126,9 @@ class EmployeeController extends Controller
 
         return redirect()->route('employees.index')
             ->with('success', 'Employee deleted successfully!');
-
     }
 
-     public function toggleStatus(string $id)
+    public function toggleStatus(string $id)
     {
         $employee = Employee::findOrFail($id);
 

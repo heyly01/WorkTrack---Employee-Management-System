@@ -8,6 +8,7 @@
     <title>Login - WorkTrack</title>
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 
     <link rel="stylesheet" href="{{ asset('css/custom.css') }}">
 </head>
@@ -44,8 +45,12 @@
                 </div>
 
                 @if(session('success'))
-                    <div class="alert alert-success">
+                    <div class="alert alert-success alert-dismissible fade show" id="successMessage" role="alert">
+
+                        <i class="bi bi-check-circle-fill me-2"></i>
                         {{ session('success') }}
+
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
                     </div>
                 @endif
 
@@ -79,6 +84,22 @@
         </div>
 
     </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const message = document.getElementById('successMessage');
+            if (message) {
+                setTimeout(function () {
+
+                    const alert = bootstrap.Alert.getOrCreateInstance(message);
+                    alert.close();
+
+                }, 3000);
+            }
+        });
+    </script>
 </body>
 
 </html>
