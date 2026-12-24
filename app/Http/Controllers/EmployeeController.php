@@ -157,4 +157,13 @@ class EmployeeController extends Controller
         return redirect()->route('employees.trash')->with('success','Employee restored successfully!');
 
     }
+
+    public function forceDelete($id)
+    {
+        $employee = Employee::withTrashed()->findOrFail($id);
+
+        $employee->forceDelete();
+
+        return redirect()->route('employees.trash')->with('success','Employee permanently deleted!');
+    }
 }

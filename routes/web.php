@@ -32,7 +32,9 @@ Route::middleware('auth')->group(function () {
 
     Route::get('/employees/trash', [EmployeeController::class, 'trash'])->name('employees.trash');
 
-    Route::patch('/employees/{id}/restore',[EmployeeController::class,'restore'])->name('employees.restore');
+    Route::patch('/employees/{id}/restore', [EmployeeController::class, 'restore'])->name('employees.restore');
+
+    Route::delete('/employees/{id}/force-delete', [EmployeeController::class, 'forceDelete'])->name('employees.forceDelete');
 
     Route::patch(
         '/employees/{id}/toggle-status',
