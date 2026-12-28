@@ -4,10 +4,12 @@
 @section('header-title', 'Employee Management')
 
 @section('header-action')
-    <a href="{{ route('employees.create') }}" class="btn btn-add">
-        ✚ Add Employee
-    </a>
+    @if(auth()->user()->hasRole('admin') || auth()->user()->hasRole('hr'))
 
+        <a href="{{ route('employees.create') }}" class="btn btn-add">
+            ✚ Add Employee
+        </a>
+    @endif
 @endsection
 
 
@@ -162,17 +164,23 @@
                                         data-bs-target="#employeeModal{{ $employee->id }}">
                                         View
                                     </button>
-                                    <a href="{{ route('employees.edit', $employee->id) }}" class="btn btn-edit">Edit</a>
+                                    @if(auth()->user()->hasRole('admin') || auth()->user()->hasRole('hr'))
 
-                                    <form action="{{ route('employees.destroy', $employee->id) }}" method="POST"
-                                        onsubmit="return confirm('Are you sure you want to delete this employee?')">
-                                        @csrf
-                                        @method('DELETE')
+                                        <a href="{{ route('employees.edit', $employee->id) }}" class="btn btn-edit">Edit</a>
+                                    @endif
 
-                                        <button type="submit" class="btn btn-delete">
-                                            Delete
-                                        </button>
-                                    </form>
+                                    @if(auth()->user()->hasRole('admin'))
+
+                                        <form action="{{ route('employees.destroy', $employee->id) }}" method="POST"
+                                            onsubmit="return confirm('Are you sure you want to delete this employee?')">
+                                            @csrf
+                                            @method('DELETE')
+
+                                            <button type="submit" class="btn btn-delete">
+                                                Delete
+                                            </button>
+                                        </form>
+                                    @endif
 
                                 </div>
                             </td>
@@ -302,7 +310,10 @@
                         <div class="modal-footer">
                             <button type="button" class="btn-cancel" data-bs-dismiss="modal">Close</button>
 
-                            <a href="{{ route('employees.edit', $employee->id) }}" class="btn-save">Edit Employee</a>
+                            @if(auth()->user()->hasRole('admin') || auth()->user()->hasRole('hr'))
+
+                                <a href="{{ route('employees.edit', $employee->id) }}" class="btn-save">Edit Employee</a>
+                            @endif
                         </div>
                     </div>
                 </div>

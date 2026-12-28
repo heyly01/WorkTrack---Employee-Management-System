@@ -51,21 +51,34 @@
                 </a>
 
                 <a href="{{ route('employees.index') }}"
-                    class="menu-link {{ request()->routeIs('employees.index', 'employees.create', 'employees.edit') ? 'active' : '' }}"
+                    class="menu-link {{ request()->routeIs('employees.index', 'employees.create', 'employees.edit','employees.show') ? 'active' : '' }}"
                     title="Employees">
 
                     <i class="bi bi-people"></i>
                     <span class="menu-text">Employees</span>
                 </a>
 
-                <a href="{{ route('employees.trash') }}"
-                    class="menu-link {{ request()->routeIs('employees.trash') ? 'active' : '' }}" title="Trash">
+                @if(auth()->user()->hasRole('admin') || auth()->user()->hasRole('hr'))
+                    <a href="{{ route('employees.trash') }}"
+                        class="menu-link {{ request()->routeIs('employees.trash') ? 'active' : '' }}" title="Trash">
 
-                    <i class="bi bi-trash"></i>
-                    <span class="menu-text">Trash</span>
-                </a>
+                        <i class="bi bi-trash"></i>
+                        <span class="menu-text">Trash</span>
+                    </a>
+                @endif
 
                 <p class="menu-heading account-heading">ACCOUNT</p>
+
+
+                <div class="menu-link user-role-info" title="Logged-in user">
+                    <i class="bi bi-person-circle"></i>
+                    <span class="menu-text">
+                        {{ auth()->user()->name }}
+                        <small class="d-block">
+                            {{ ucfirst(auth()->user()->role) }}
+                        </small>
+                    </span>
+                </div>
 
                 <button type="button" class="menu-link logout-link" data-bs-toggle="modal" data-bs-target="#logoutModal"
                     title="Logout">

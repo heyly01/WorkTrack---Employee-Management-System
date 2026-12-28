@@ -144,18 +144,20 @@ class EmployeeController extends Controller
     public function trash()
     {
         $employees = Employee::onlyTrashed()
-            ->with('department')->latest('deleted_at')->paginate(5)->withQueryString();
+            ->with('department')
+            ->latest('deleted_at')
+            ->paginate(5);
 
         return view('employees.trash', compact('employees'));
     }
 
-    public function restore($id) {
+    public function restore($id)
+    {
         $employee = Employee::withTrashed()->findOrFail($id);
 
         $employee->restore();
 
-        return redirect()->route('employees.trash')->with('success','Employee restored successfully!');
-
+        return redirect()->route('employees.trash')->with('success', 'Employee restored successfully!');
     }
 
     public function forceDelete($id)
@@ -164,6 +166,6 @@ class EmployeeController extends Controller
 
         $employee->forceDelete();
 
-        return redirect()->route('employees.trash')->with('success','Employee permanently deleted!');
+        return redirect()->route('employees.trash')->with('success', 'Employee permanently deleted!');
     }
 }
