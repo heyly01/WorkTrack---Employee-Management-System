@@ -4,9 +4,12 @@
 @section('header-title', 'Department Management')
 
 @section('header-action')
-    <a href="{{ route('departments.create') }}" class="btn btn-add">
-        ✚ Add Department
-    </a>
+    @if(auth()->user()->hasRole('admin') || auth()->user()->hasRole('hr'))
+
+        <a href="{{ route('departments.create') }}" class="btn btn-add">
+            ✚ Add Department
+        </a>
+    @endif
 @endsection
 
 @section('content')
@@ -142,21 +145,27 @@
                             <td>
                                 <div class="d-flex gap-2">
 
-                                    <a href="{{ route('departments.edit', $department->id) }}" class="btn btn-edit">
-                                        Edit
-                                    </a>
+                                    @if(auth()->user()->hasRole('admin') || auth()->user()->hasRole('hr'))
 
-                                    <form action="{{ route('departments.destroy', $department->id) }}" method="POST"
-                                        onsubmit="return confirm('Are you sure you want to delete this department?')">
+                                        <a href="{{ route('departments.edit', $department->id) }}" class="btn btn-edit">
+                                            Edit
+                                        </a>
+                                    @endif
 
-                                        @csrf
-                                        @method('DELETE')
+                                    @if(auth()->user()->hasRole('admin'))
 
-                                        <button type="submit" class="btn btn-delete">
-                                            Delete
-                                        </button>
+                                        <form action="{{ route('departments.destroy', $department->id) }}" method="POST"
+                                            onsubmit="return confirm('Are you sure you want to delete this department?')">
 
-                                    </form>
+                                            @csrf
+                                            @method('DELETE')
+
+                                            <button type="submit" class="btn btn-delete">
+                                                Delete
+                                            </button>
+
+                                        </form>
+                                    @endif
                                 </div>
                             </td>
                         </tr>

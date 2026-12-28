@@ -45,30 +45,37 @@
                             <td>{{ $employee->department->name ?? 'Not Assigned' }}</td>
                             <td>{{ $employee->deleted_at->format('d M Y') }}</td>
 
+
                             <td>
                                 <div class="d-flex gap-2">
-                                    <form action="{{route('employees.restore', $employee->id) }}" method="POST">
-                                        @csrf
-                                        @method('PATCH')
 
-                                        <button type="submit" class="btn btn-edit">
-                                            Restore
-                                        </button>
-                                    </form>
+                                    @if(auth()->user()->hasRole('admin') || auth()->user()->hasRole('hr'))
+                                        <form action="{{ route('employees.restore', $employee->id) }}" method="POST">
+                                            @csrf
+                                            @method('PATCH')
 
-                                    <form action="{{ route('employees.forceDelete', $employee->id) }}" method="POST"
-                                        onsubmit="return confirm('Are you sure? This employee will be permanently deleted and cannot be restored.')">
+                                            <button type="submit" class="btn btn-edit">
+                                                Restore
+                                            </button>
+                                        </form>
+                                    @endif
 
-                                        @csrf
-                                        @method('DELETE')
+                                    @if(auth()->user()->hasRole('admin'))
+                                        <form action="{{ route('employees.forceDelete', $employee->id) }}" method="POST"
+                                            onsubmit="return confirm('Are you sure? This employee cannot be restored.')">
 
-                                        <button type="submit" class="btn btn-delete">
-                                            Delete Permanently
-                                        </button>
+                                            @csrf
+                                            @method('DELETE')
 
-                                    </form>
+                                            <button type="submit" class="btn btn-delete">
+                                                Delete Permanently
+                                            </button>
+                                        </form>
+                                    @endif
+
                                 </div>
                             </td>
+
 
                         </tr>
                     @empty
