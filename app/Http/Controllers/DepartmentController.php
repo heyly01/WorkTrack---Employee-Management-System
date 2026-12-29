@@ -1,9 +1,7 @@
 <?php
 
 namespace App\Http\Controllers;
-
 use Illuminate\Http\Request;
-
 use App\Models\Department;
 
 class DepartmentController extends Controller
@@ -106,9 +104,7 @@ class DepartmentController extends Controller
     public function toggleStatus(string $id)
     {
         $department = Department::findOrFail($id);
-
         $department->status = !$department->status;
-
         $department->save();
 
         return redirect()
